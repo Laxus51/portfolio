@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  /* ---- Color: background ---- */
+  --color-bg-primary: #f7f6f3;
+  --color-bg-secondary: #ffffff;
+  --color-bg-alt: #f2f2ef;
+
+  /* ---- Color: typography ---- */
+  --color-ink: #111111;
+  --color-ink-secondary: #666666;
+  --color-ink-muted: #999999;
+  --color-ink-disabled: #b8b8b8;
+
+  /* ---- Color: borders ---- */
+  --color-border-light: #e6e6e6;
+  --color-border-medium: #d8d8d8;
+  --color-divider: #ececec;
+
+  /* ---- Color: accent (used sparingly) ---- */
+  --color-accent: #0f62fe;
+  --color-accent-hover: #0b57d0;
+
+  /* ---- Fonts ---- */
+  --font-display: var(--font-space-grotesk), sans-serif;
+  --font-sans: var(--font-inter), sans-serif;
+
+  /* ---- Type scale ---- */
+  --text-display-xl: 4.5rem;
+  --text-display-xl--line-height: 1.04;
+  --text-display-l: 3.75rem;
+  --text-display-l--line-height: 1.05;
+  --text-h1: 3rem;
+  --text-h1--line-height: 1.1;
+  --text-h2: 2.25rem;
+  --text-h2--line-height: 1.15;
+  --text-h3: 1.75rem;
+  --text-h3--line-height: 1.2;
+  --text-h4: 1.375rem;
+  --text-h4--line-height: 1.3;
+  --text-body-lg: 1.25rem;
+  --text-body-lg--line-height: 1.5;
+  --text-body: 1.125rem;
+  --text-body--line-height: 1.6;
+  --text-small: 1rem;
+  --text-small--line-height: 1.6;
+  --text-caption: 0.875rem;
+  --text-caption--line-height: 1.5;
+  --text-micro: 0.75rem;
+  --text-micro--line-height: 1.4;
+
+  /* ---- Radius ---- */
+  --radius-image: 1rem;
+  --radius-card: 1rem;
+  --radius-button: 0.75rem;
+  --radius-input: 0.75rem;
+  --radius-sm: 0.5rem;
+
+  /* ---- Section rhythm (spacing is a design element, not filler) ---- */
+  --spacing-hero-top: 10rem;
+  --spacing-section: 8.75rem;
+  --spacing-block: 5rem;
+  --spacing-related: 2rem;
+  --spacing-sm: 1rem;
+  --spacing-micro: 0.5rem;
+
+  /* ---- Motion ---- */
+  --ease-editorial: cubic-bezier(0, 0, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
+
+  /* ---- Containers ---- */
+  --container-max: 1440px;
+  --container-content: 1200px;
+  --container-reading: 45rem;
+
+  /* ---- Breakpoints (kept default Tailwind scale) ---- */
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border-light);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-bg-primary);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--color-ink);
+    color: var(--color-bg-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
